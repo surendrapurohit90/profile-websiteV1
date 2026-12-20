@@ -1,13 +1,533 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Surendra Purohit | Product Manager</title>
-    <script type="module" crossorigin src="/profile-websiteV1/assets/index-C8jhPGik.js"></script>
-    <link rel="stylesheet" crossorigin href="/profile-websiteV1/assets/index-DmtUR8aI.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surendra Kumar Purohit · AI Product Manager · Portfolio</title>
+<style>
+  :root {
+    --ink: #0f172a;
+    --muted: #475569;
+    --faint: #94a3b8;
+    --line: #e2e8f0;
+    --paper: #fffdf9;
+    --accent: #4f46e5;
+    --accent-soft: #eef2ff;
+    --teal: #0d9488;
+    --teal-soft: #ecfdf5;
+    --amber: #b45309;
+    --desk: #1e293b;
+    --page-w: 520px;
+    --page-h: 686px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(ellipse at 50% 30%, #334155 0%, var(--desk) 60%, #0b1120 100%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  /* ---------------------------------------------------------------- book */
+  .stage { position: relative; width: calc(var(--page-w) * 2); height: var(--page-h); perspective: 2600px; }
+  .stage.single { width: var(--page-w); }
+  .book { position: absolute; top: 0; left: var(--page-w); width: var(--page-w); height: var(--page-h); transform-style: preserve-3d; }
+  .stage.single .book { left: 0; }
+  .spine-shadow {
+    position: absolute; top: 0; left: calc(var(--page-w) - 18px); width: 36px; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0,0,0,.28) 50%, transparent); pointer-events: none; z-index: 500;
+  }
+  .stage.single .spine-shadow { display: none; }
+  .hint {
+    position: absolute; top: 0; left: 0; width: var(--page-w); height: var(--page-h);
+    display: flex; align-items: center; justify-content: center; text-align: center;
+    color: #cbd5e1; font-size: 15px; line-height: 1.6; padding: 40px;
+  }
+  .hint b { color: #fff; }
+  .stage.single .hint { display: none; }
+
+  .leaf {
+    position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+    transition: transform 1s cubic-bezier(.645,.045,.355,1);
+    cursor: pointer;
+  }
+  .leaf.flipped { transform: rotateY(-180deg); }
+  .stage.single .leaf.flipped { opacity: 0; pointer-events: none; transition: transform 1s cubic-bezier(.645,.045,.355,1), opacity .2s .8s; }
+  .face {
+    position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+    background: var(--paper); overflow: hidden; border-radius: 2px 8px 8px 2px;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.55), inset 3px 0 6px -3px rgba(0,0,0,.18);
+    container-type: inline-size;
+  }
+  .face.back { transform: rotateY(180deg); border-radius: 8px 2px 2px 8px; }
+
+  /* ---------------------------------------------------------- typography
+     Sizes use cqw (1% of the page width) so a page looks the same at any size. */
+  .page { position: absolute; inset: 0; padding: 6.6cqw 7cqw 8cqw; display: flex; flex-direction: column; font-size: 2.55cqw; line-height: 1.45; }
+  .eyebrow { font-size: 2.1cqw; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+  h1 { font-size: 7.4cqw; line-height: 1.05; margin: 1.6cqw 0 1cqw; letter-spacing: -.02em; }
+  h2 { font-size: 5.3cqw; line-height: 1.1; margin: 1.2cqw 0 1.4cqw; letter-spacing: -.015em; }
+  h3 { font-size: 3cqw; margin: 0 0 .6cqw; }
+  p { margin: 0 0 1.6cqw; color: var(--muted); }
+  .lead { font-size: 3.05cqw; color: var(--ink); line-height: 1.4; }
+  .folio {
+    position: absolute; bottom: 3.2cqw; left: 7cqw; right: 7cqw; display: flex; justify-content: space-between;
+    font-size: 1.9cqw; color: var(--faint); letter-spacing: .04em;
+  }
+  a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  ul.tight { margin: 0; padding-left: 3.4cqw; color: var(--muted); }
+  ul.tight li { margin-bottom: .8cqw; }
+  ul.tight li b { color: var(--ink); }
+  .chips { display: flex; flex-wrap: wrap; gap: 1cqw; }
+  .chip { font-size: 2.05cqw; padding: .6cqw 1.6cqw; border-radius: 99px; background: var(--accent-soft); color: #3730a3; font-weight: 600; }
+  .chip.teal { background: var(--teal-soft); color: #115e59; }
+  .rule { height: 1px; background: var(--line); margin: 2.2cqw 0; }
+
+  /* ----------------------------------------------------------- page 1 */
+  .cover { background: linear-gradient(160deg, #0f172a 0%, #1e1b4b 55%, #312e81 100%); color: #e2e8f0; }
+  .cover .eyebrow { color: #a5b4fc; }
+  .cover h1 { color: #fff; }
+  .cover .role { font-size: 3.6cqw; color: #c7d2fe; font-weight: 600; margin-bottom: 3cqw; }
+  .cover .lead { color: #e2e8f0; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; margin: 3.2cqw 0; }
+  .stat { border-top: 2px solid rgba(165,180,252,.5); padding-top: 1.4cqw; }
+  .stat b { display: block; font-size: 5.2cqw; color: #fff; line-height: 1.1; }
+  .stat span { font-size: 2.1cqw; color: #cbd5e1; }
+  .now { font-size: 2.4cqw; color: #cbd5e1; margin-bottom: 3cqw; }
+  .now b { color: #fff; }
+  .live-card {
+    margin-top: auto; background: rgba(255,255,255,.08); border: 1px solid rgba(165,180,252,.35);
+    border-radius: 2cqw; padding: 2.6cqw 3cqw;
+  }
+  .live-card .tag { font-size: 1.9cqw; letter-spacing: .14em; text-transform: uppercase; color: #5eead4; font-weight: 700; }
+  .live-card a { color: #fff; font-size: 3cqw; display: inline-block; margin-top: .6cqw; }
+  .cover .contact { margin-top: 2.6cqw; font-size: 2.3cqw; color: #cbd5e1; display: flex; flex-wrap: wrap; gap: .6cqw 3cqw; }
+  .cover .contact a { color: #c7d2fe; font-weight: 500; }
+  .cover .folio { color: #818cf8; }
+
+  /* ----------------------------------------------------------- page 2 */
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; margin: .6cqw 0 1.4cqw; }
+  .feature { border: 1px solid var(--line); border-radius: 1.6cqw; padding: 1.6cqw 2cqw; background: #fff; }
+  .feature h3 { font-size: 2.55cqw; }
+  .feature p { font-size: 2.1cqw; margin: 0; line-height: 1.38; }
+  .proof { display: flex; gap: 1.2cqw; flex-wrap: wrap; margin: .4cqw 0 1.4cqw; }
+  .cta-row { display: flex; gap: 1.6cqw; margin-top: auto; flex-wrap: wrap; align-items: center; }
+  .btn { display: inline-block; padding: 1.4cqw 2.8cqw; border-radius: 1.4cqw; background: var(--accent); color: #fff !important; font-size: 2.4cqw; }
+  .btn.ghost { background: transparent; color: var(--accent) !important; border: 1.5px solid var(--accent); }
+  .note { font-size: 1.85cqw; color: var(--faint); margin: 1cqw 0 0; }
+  .decisions li { font-size: 2.25cqw; }
+
+  /* ----------------------------------------------------------- page 3 */
+  .hero-card { border-radius: 2cqw; background: linear-gradient(135deg, #eef2ff, #f5f3ff); padding: 2.6cqw 3cqw; margin-bottom: 2cqw; }
+  .hero-card h3 { font-size: 3.4cqw; }
+  .hero-card p { font-size: 2.3cqw; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 2cqw; }
+  .mini { border-left: 3px solid var(--accent); padding: .4cqw 0 .4cqw 2cqw; margin-bottom: 1.6cqw; }
+  .mini h3 { font-size: 2.6cqw; }
+  .mini p { font-size: 2.15cqw; margin: 0; }
+  .big-num { font-size: 6cqw; font-weight: 800; color: var(--teal); line-height: 1; }
+
+  /* ----------------------------------------------------------- page 4 */
+  .timeline { position: relative; margin: 1cqw 0 0; padding-left: 4cqw; }
+  .timeline::before { content: ""; position: absolute; left: .9cqw; top: 1cqw; bottom: 1cqw; width: 2px; background: var(--line); }
+  .t { position: relative; margin-bottom: 2cqw; }
+  .t::before { content: ""; position: absolute; left: -4cqw; top: .9cqw; width: 2cqw; height: 2cqw; border-radius: 50%; background: #fff; border: 2px solid var(--accent); }
+  .t.cur::before { background: var(--accent); }
+  .t .when { font-size: 1.95cqw; color: var(--faint); font-weight: 600; letter-spacing: .04em; }
+  .t h3 { font-size: 2.75cqw; margin: .2cqw 0 .4cqw; }
+  .t h3 span { color: var(--muted); font-weight: 500; }
+  .t ul.tight li { font-size: 2.15cqw; margin-bottom: .45cqw; }
+
+  /* ------------------------------------------------- page 4: presales */
+  .flow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.2cqw; margin: .6cqw 0 1.8cqw; counter-reset: s; }
+  .step { position: relative; background: var(--accent-soft); border-radius: 1.4cqw; padding: 1.6cqw 1.5cqw; counter-increment: s; }
+  .step b { display: block; font-size: 2.45cqw; color: #3730a3; margin-bottom: .5cqw; }
+  .step b::before { content: counter(s) ". "; color: #818cf8; }
+  .step span { font-size: 1.95cqw; color: var(--muted); line-height: 1.35; display: block; }
+  .presales { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6cqw; margin-bottom: 1.6cqw; }
+  .ps { border: 1px solid var(--line); border-left: 3px solid var(--teal); border-radius: 1.2cqw; padding: 1.4cqw 1.8cqw; background: #fff; }
+  .ps h3 { font-size: 2.5cqw; margin-bottom: .3cqw; }
+  .ps p { font-size: 2.05cqw; margin: 0; }
+  .timeline.compact .t { margin-bottom: 1cqw; }
+  .timeline.compact h3 { font-size: 2.5cqw; }
+  .flow { margin-bottom: 1.4cqw; }
+  .presales { margin-bottom: 1.2cqw; }
+  .timeline.compact .when { font-size: 1.8cqw; }
+
+  /* ----------------------------------------------------------- page 5 */
+  .principle { display: grid; grid-template-columns: 5cqw 1fr; gap: 1.4cqw; margin-bottom: 1.5cqw; }
+  .principle .n { font-size: 3.6cqw; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .principle h3 { font-size: 2.6cqw; margin-bottom: .2cqw; }
+  .principle p { font-size: 2.1cqw; margin: 0; }
+  .skills { display: grid; grid-template-columns: 11cqw 1fr; gap: .8cqw 1.6cqw; font-size: 2.1cqw; color: var(--muted); }
+  .skills b { color: var(--ink); }
+  .closing {
+    margin-top: auto; border-radius: 2cqw; background: var(--ink); color: #e2e8f0; padding: 2.4cqw 3cqw;
+    display: flex; justify-content: space-between; align-items: center; gap: 2cqw;
+  }
+  .closing h3 { color: #fff; font-size: 3cqw; margin: 0; }
+  .closing .c { font-size: 2.15cqw; line-height: 1.6; text-align: right; }
+  .closing a { color: #c7d2fe; font-weight: 500; }
+
+  /* ------------------------------------------------------- back faces */
+  .back-art {
+    position: absolute; inset: 0; padding: 9cqw; display: flex; flex-direction: column; justify-content: center;
+    background: linear-gradient(200deg, #f8fafc 0%, #eef2ff 100%);
+  }
+  .back-art .q { font-size: 4.4cqw; line-height: 1.3; color: #312e81; font-weight: 600; letter-spacing: -.01em; }
+  .back-art .q::before { content: "\201C"; display: block; font-size: 14cqw; line-height: .6; color: #c7d2fe; font-family: Georgia, serif; }
+  .back-art .by { margin-top: 3cqw; font-size: 2.2cqw; color: var(--faint); letter-spacing: .08em; text-transform: uppercase; }
+
+  /* ---------------------------------------------------------- controls */
+  .controls { margin-top: 18px; display: flex; align-items: center; gap: 14px; color: #cbd5e1; font-size: 14px; user-select: none; }
+  .controls button {
+    background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(255,255,255,.2); border-radius: 999px;
+    width: 40px; height: 40px; font-size: 18px; cursor: pointer;
+  }
+  .controls button:disabled { opacity: .3; cursor: default; }
+  .controls button:not(:disabled):hover { background: rgba(255,255,255,.2); }
+  .dots { display: flex; gap: 8px; }
+  .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; background: rgba(255,255,255,.3); border: 0; }
+  .dots button.on { background: #a5b4fc; transform: scale(1.3); }
+  .print-btn { width: auto !important; padding: 0 16px; font-size: 13px !important; }
+  .resume-btn {
+    display: inline-flex; align-items: center; height: 40px; padding: 0 16px; border-radius: 999px;
+    background: #4f46e5; color: #fff; font-size: 13px; font-weight: 600; text-decoration: none;
+  }
+  .resume-btn:hover { background: #4338ca; text-decoration: none; }
+
+  /* ------------------------------------------------------------ print:
+     each page on its own A4 sheet, so "Save as PDF" gives a 5-page PDF. */
+  @media print {
+    @page { size: A4 portrait; margin: 0; }
+    html, body { height: auto; overflow: visible; background: #fff; display: block; }
+    .controls, .hint, .spine-shadow, .face.back { display: none !important; }
+    .stage, .book { position: static; width: auto; height: auto; perspective: none; }
+    .leaf { position: relative; transform: none !important; opacity: 1 !important; width: 210mm; height: 297mm; page-break-after: always; break-after: page; }
+    .face.front { box-shadow: none; border-radius: 0; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+  @media (prefers-reduced-motion: reduce) { .leaf { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="stage" id="stage">
+  <div class="hint" id="hint"><div>Click the page, use <b>←</b> <b>→</b>, or swipe<br>to turn the pages.</div></div>
+  <div class="spine-shadow"></div>
+  <div class="book" id="book">
+
+    <!-- =========================================================== 1 -->
+    <section class="leaf" aria-label="Page 1 of 5: Introduction">
+      <div class="face front cover"><div class="page">
+        <div class="eyebrow">Portfolio · 2026</div>
+        <h1>Surendra Kumar Purohit</h1>
+        <div class="role">AI Product Manager · Solution Consultant</div>
+        <p class="lead">I shape AI solutions with clients, prove them in demos and deliver them to go-live, in finance, where an answer has to be right, explainable and safe.</p>
+
+        <div class="stats">
+          <div class="stat"><b>14</b><span>years in FinTech, Treasury &amp; Capital Markets</span></div>
+          <div class="stat"><b>0 → 1</b><span>AI products designed, built and launched hands-on</span></div>
+          <div class="stat"><b>On-site</b><span>bank implementations across Europe &amp; Asia</span></div>
+        </div>
+
+        <div class="now">
+          <b>Now:</b> Lead Product Manager, Treasury &amp; AI Products, Intellect Design Arena (2024 – present)<br>
+          <b>Before:</b> Techno-Functional BA, Investment Banking &amp; Treasury, Bank of America (2016 – 2024)
+        </div>
+
+        <div class="live-card">
+          <div class="tag">● Live product · built end to end by me</div>
+          <a href="https://agentic-saas-frontend.onrender.com" target="_blank" rel="noopener">Agentic AI platform → agentic-saas-frontend.onrender.com</a>
+        </div>
+
+        <div class="contact">
+          <a href="mailto:surendrapurohit90@yahoo.com">surendrapurohit90@yahoo.com</a>
+          <span>+91 97669 46265</span>
+          <span>Hyderabad, India</span>
+        </div>
+        <div class="folio"><span>Introduction</span><span>1 / 5</span></div>
+      </div></div>
+      <div class="face back"><div class="back-art">
+        <div class="q">The best way to understand AI products is to build one, then put it in front of real users.</div>
+        <div class="by">Next: the platform I built</div>
+      </div></div>
+    </section>
+
+    <!-- =========================================================== 2 -->
+    <section class="leaf" aria-label="Page 2 of 5: The agentic AI platform">
+      <div class="face front"><div class="page">
+        <div class="eyebrow">Built end to end · Live</div>
+        <h2>Agentic AI Platform: no-code AI agents for businesses</h2>
+        <p class="lead" style="font-size:2.6cqw">Businesses sign up, upload their documents and launch AI agents that answer customers with sources, capture leads and check live data on their own website. No code needed.</p>
+
+        <div class="proof">
+          <span class="chip teal">Live in production</span>
+          <span class="chip teal">Multi-customer SaaS</span>
+          <span class="chip teal">122 automated tests</span>
+          <span class="chip">PM, design &amp; build: me</span>
+        </div>
+
+        <div class="grid2">
+          <div class="feature"><h3>Answers from your documents</h3><p>RAG over PDF, Word, text and web pages, with citations to the exact source.</p></div>
+          <div class="feature"><h3>Website chat bubble</h3><p>One snippet, streaming replies, history and 👍/👎 feedback.</p></div>
+          <div class="feature"><h3>Agents that act</h3><p>Tool calling: capture leads, and look up live data from a customer's API.</p></div>
+          <div class="feature"><h3>Built to sell</h3><p>Sign-up with approval, private workspaces, plan limits and an admin console.</p></div>
+        </div>
+
+        <h3>Product decisions I made</h3>
+        <ul class="tight decisions">
+          <li><b>Sources hidden from website visitors by default.</b> Citations help the business verify answers, but leak internal file names to the public.</li>
+          <li><b>Usage limits per account.</b> Every answer costs money, so plans cap messages, agents and documents.</li>
+          <li><b>Guardrails on every tool.</b> Live lookups are locked to safe addresses, and fetched data is treated as data, never as instructions.</li>
+        </ul>
+
+        <div class="cta-row">
+          <a class="btn" href="https://agentic-saas-frontend.onrender.com" target="_blank" rel="noopener">Open the platform</a>
+          <a class="btn ghost" href="https://agentic-saas-frontend.onrender.com/signup" target="_blank" rel="noopener">Create an account</a>
+        </div>
+        <p class="note">React · FastAPI · PostgreSQL + pgvector · OpenAI · Docker · Render · Neon. Free hosting: the first load can take about a minute. New accounts are approved by me.</p>
+        <div class="folio"><span>Agentic AI platform</span><span>2 / 5</span></div>
+      </div></div>
+      <div class="face back"><div class="back-art">
+        <div class="q">In regulated finance, "the AI said so" is never enough. Every answer needs a source, a limit and a human in control.</div>
+        <div class="by">Next: AI products at Intellect</div>
+      </div></div>
+    </section>
+
+    <!-- =========================================================== 3 -->
+    <section class="leaf" aria-label="Page 3 of 5: AI products at Intellect">
+      <div class="face front"><div class="page">
+        <div class="eyebrow">Intellect Design Arena · 2024 – present</div>
+        <h2>AI products for enterprise treasury</h2>
+
+        <div class="hero-card">
+          <h3>Smart Insight (0 → 1): AI-powered treasury intelligence</h3>
+          <p>Led market research, design, development and client demos. It combines quant models and machine learning to produce treasury analytics. AI then <b>interprets the results and recommends investment and risk actions</b>, with conversational analytics over RAG.</p>
+          <div class="chips">
+            <span class="chip">PV01 &amp; IRS valuation</span><span class="chip">Duration &amp; key-rate shifts</span>
+            <span class="chip">Greeks</span><span class="chip">VaR: historical, parametric, Monte Carlo</span>
+            <span class="chip">Expected shortfall</span><span class="chip">Default forecasting</span>
+          </div>
+          <p class="note" style="margin-top:1.4cqw">Angular · FastAPI · MCP Server · PGVector · OpenAI APIs · AI agents</p>
+        </div>
+
+        <div class="row">
+          <div>
+            <div class="mini">
+              <div class="big-num">80%</div>
+              <h3>Multi-agent RFP analysis</h3>
+              <p>A multi-agent framework that analyses RFPs and drafts responses. Proposal preparation time cut by 80%.</p>
+            </div>
+            <div class="mini">
+              <h3>Agentic AI platform (0 → 1)</h3>
+              <p>A cloud-agnostic platform where users create personalised AI agents and use them through REST APIs.</p>
+            </div>
+          </div>
+          <div>
+            <div class="mini">
+              <h3>QuantLib pricing integration</h3>
+              <p>More accurate derivative pricing with less manual effort.</p>
+            </div>
+            <div class="mini">
+              <h3>Next-generation treasury UX</h3>
+              <p>Prototyped speech, facial-recognition and gesture-driven treasury interactions.</p>
+            </div>
+            <div class="mini">
+              <h3>GenAI across the Treasury suite</h3>
+              <p>LLMs, RAG, agentic workflows and MCP, designed to run on GCP Vertex AI or Azure AI Foundry.</p>
+            </div>
+          </div>
+        </div>
+        <div class="folio"><span>AI products at Intellect</span><span>3 / 5</span></div>
+      </div></div>
+      <div class="face back"><div class="back-art">
+        <div class="q">Domain depth is the moat. AI is only as useful as the questions you know to ask of it.</div>
+        <div class="by">Next: leadership &amp; experience</div>
+      </div></div>
+    </section>
+
+    <!-- =========================================================== 4 -->
+    <section class="leaf" aria-label="Page 4 of 5: Leadership and experience">
+      <div class="face front"><div class="page">
+        <div class="eyebrow">Solution consulting · Presales · Delivery</div>
+        <h2>From the first client workshop to go-live</h2>
+        <p style="font-size:2.2cqw;margin-bottom:1.2cqw">At Intellect I take banks from problem to working solution: shaped with their leadership, proven in demos and RFPs, delivered on site.</p>
+
+        <div class="flow">
+          <div class="step"><b>Discover</b><span>Workshops with CFOs, CTOs and business teams; gap analysis against the product</span></div>
+          <div class="step"><b>Design</b><span>Solution design, scope and priorities agreed with client leadership</span></div>
+          <div class="step"><b>Demo &amp; RFP</b><span>Presales demos, solution walkthroughs and RFP responses</span></div>
+          <div class="step"><b>Deliver</b><span>On-site implementation in Europe &amp; Asia through UAT, sign-off and go-live</span></div>
+        </div>
+
+        <div class="presales">
+          <div class="ps"><h3>Presales advantage</h3><p>I build working AI prototypes myself, like the live platform on page 2, so clients see their use case running, not slides.</p></div>
+          <div class="ps"><h3>Faster RFPs</h3><p>My multi-agent RFP framework cut proposal preparation time by 80%.</p></div>
+        </div>
+
+        <h3 style="margin-top:.4cqw">Experience</h3>
+        <div class="timeline compact">
+          <div class="t cur">
+            <div class="when">JUL 2024 – PRESENT · INTELLECT DESIGN ARENA</div>
+            <h3>Lead Product Manager <span>· Treasury &amp; AI Products</span></h3>
+            <ul class="tight"><li>Own vision, roadmap and delivery of enterprise Treasury products; launched AI product lines 0 → 1; <b>lead a team of 5</b> Product Owners and BAs.</li></ul>
+          </div>
+          <div class="t">
+            <div class="when">MAY 2016 – JUL 2024 · BANK OF AMERICA</div>
+            <h3>Techno-Functional Business Analyst <span>· Investment Banking &amp; Treasury</span></h3>
+            <ul class="tight"><li>Led <b>modernisation of the structured derivatives platform</b> and Python/VBA automation (trade recap, product review) with Sales &amp; Trading, Risk and Operations.</li></ul>
+          </div>
+          <div class="t">
+            <div class="when">2013 – 2016 · COGNIZANT · ECLERX</div>
+            <h3>Derivatives Operations Analyst</h3>
+            <ul class="tight"><li>Post-trade processing, OTC settlements and Dodd-Frank reporting.</li></ul>
+          </div>
+        </div>
+        <div class="folio"><span>Solution consulting &amp; presales</span><span>4 / 5</span></div>
+      </div></div>
+      <div class="face back"><div class="back-art">
+        <div class="q">Ship small, measure honestly, and let real users decide what comes next.</div>
+        <div class="by">Next: how I build AI products</div>
+      </div></div>
+    </section>
+
+    <!-- =========================================================== 5 -->
+    <section class="leaf" aria-label="Page 5 of 5: How I build AI products">
+      <div class="face front"><div class="page">
+        <div class="eyebrow">How I work</div>
+        <h2>How I build AI products</h2>
+
+        <div class="principle"><div class="n">01</div><div><h3>Start from the client's decision, not the model</h3><p>Who acts on the answer, and what does a wrong answer cost them?</p></div></div>
+        <div class="principle"><div class="n">02</div><div><h3>Prove it before it's sold</h3><p>A working prototype on the client's own use case beats any slide.</p></div></div>
+        <div class="principle"><div class="n">03</div><div><h3>Measure quality, cost and latency</h3><p>Citations, test cases, feedback loops, usage limits, and the cheapest model that is good enough.</p></div></div>
+        <div class="principle"><div class="n">04</div><div><h3>Governance and guardrails by design</h3><p>Grounded answers with sources, per-customer data isolation, human approval, usage caps, and prompt-injection and data-leak defences.</p></div></div>
+
+        <div class="rule"></div>
+        <h3>Key skills</h3>
+        <div class="skills">
+          <b>Product</b><span>Vision, strategy &amp; roadmap · Discovery · Prioritisation · OKRs &amp; metrics · Go-to-market · Agile/Scrum · Jira</span>
+          <b>Solutions</b><span>Solution consulting · Presales demos · RFP responses · Gap analysis · Solution design · C-suite workshops · On-site implementation</span>
+          <b>AI</b><span>Generative &amp; agentic AI · LLMs · RAG · Multi-agent · MCP · LangGraph · Prompt engineering · AI governance &amp; guardrails · Responsible AI · Vertex AI · Azure AI Foundry</span>
+          <b>Domain</b><span>Treasury · Fixed income · Money markets · FX · Rates &amp; structured derivatives · Market risk (PV01, VaR, Greeks) · Payments (SWIFT, ISO 20022)</span>
+          <b>Build</b><span>Python · FastAPI · React · Angular · SQL · PostgreSQL/pgvector · Docker · GCP · AWS · Claude Code</span>
+          <b>Education</b><span>MBA (Finance), Ratan Global Business School · Bachelor's degree, Osmania University</span>
+        </div>
+
+        <div class="closing">
+          <h3>Let's build something people trust.</h3>
+          <div class="c">
+            <a href="mailto:surendrapurohit90@yahoo.com">surendrapurohit90@yahoo.com</a><br>
+            +91 97669 46265 · Hyderabad<br>
+            <a href="https://agentic-saas-frontend.onrender.com" target="_blank" rel="noopener">See the live platform →</a>
+          </div>
+        </div>
+        <div class="folio"><span>How I work</span><span>5 / 5</span></div>
+      </div></div>
+      <div class="face back"><div class="back-art">
+        <div class="q">Thank you for reading.</div>
+        <div class="by">Surendra Kumar Purohit · Lead Product Manager · AI</div>
+      </div></div>
+    </section>
+
+  </div>
+</div>
+
+<div class="controls">
+  <button id="prev" aria-label="Previous page">←</button>
+  <div class="dots" id="dots"></div>
+  <button id="next" aria-label="Next page">→</button>
+  <a class="resume-btn" href="Surendra_Kumar_Purohit_AI_Product_Manager.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
+  <button class="print-btn" id="print" title="Print or save as a 5-page PDF">Save as PDF</button>
+</div>
+
+<script>
+(function () {
+  const stage = document.getElementById('stage');
+  const leaves = Array.from(document.querySelectorAll('.leaf'));
+  const dots = document.getElementById('dots');
+  const prev = document.getElementById('prev');
+  const next = document.getElementById('next');
+  const N = leaves.length;
+  let current = 0; // number of pages turned
+
+  // Size the book to fit the window: a two-page spread when there is room.
+  function layout() {
+    const w = window.innerWidth, h = window.innerHeight;
+    const ratio = 1.32;
+    const single = w < 860;
+    let pageW = single ? Math.min(w - 24, (h - 90) / ratio) : Math.min((w - 60) / 2, (h - 90) / ratio);
+    pageW = Math.max(260, Math.min(pageW, 640));
+    document.documentElement.style.setProperty('--page-w', pageW + 'px');
+    document.documentElement.style.setProperty('--page-h', pageW * ratio + 'px');
+    stage.classList.toggle('single', single);
+  }
+
+  function render() {
+    leaves.forEach((leaf, i) => {
+      const flipped = i < current;
+      leaf.classList.toggle('flipped', flipped);
+      // Unturned pages: first on top. Turned pages: last turned on top.
+      leaf.style.zIndex = flipped ? i + 1 : N - i + N;
+      leaf.setAttribute('aria-hidden', String(i !== current));
+    });
+    prev.disabled = current === 0;
+    next.disabled = current === N - 1;
+    Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i === current));
+    document.getElementById('hint').style.visibility = current === 0 ? 'visible' : 'hidden';
+    history.replaceState(null, '', '#' + (current + 1));
+  }
+
+  function go(to) {
+    to = Math.max(0, Math.min(N - 1, to));
+    if (to === current) return;
+    // Keep the page being turned above the others while it moves.
+    const moving = to > current ? leaves[current] : leaves[to];
+    moving.style.zIndex = 1000;
+    current = to;
+    requestAnimationFrame(() => { moving.classList.toggle('flipped', leaves.indexOf(moving) < current); });
+    setTimeout(render, 1000);
+    prev.disabled = current === 0;
+    next.disabled = current === N - 1;
+    Array.from(dots.children).forEach((d, i) => d.classList.toggle('on', i === current));
+    document.getElementById('hint').style.visibility = current === 0 ? 'visible' : 'hidden';
+  }
+
+  for (let i = 0; i < N; i++) {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to page ' + (i + 1));
+    b.addEventListener('click', () => go(i));
+    dots.appendChild(b);
+  }
+  leaves.forEach((leaf, i) => leaf.addEventListener('click', (e) => {
+    if (e.target.closest('a')) return; // links open, they don't turn the page
+    go(i < current ? i : i + 1);
+  }));
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  document.getElementById('print').addEventListener('click', () => window.print());
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(current + 1); }
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); go(current - 1); }
+  });
+  let startX = null;
+  stage.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', (e) => {
+    if (startX === null) return;
+    const dx = e.changedTouches[0].clientX - startX;
+    if (Math.abs(dx) > 40) go(current + (dx < 0 ? 1 : -1));
+    startX = null;
+  });
+  window.addEventListener('resize', layout);
+
+  layout();
+  const fromHash = parseInt(location.hash.slice(1), 10);
+  if (fromHash >= 1 && fromHash <= N) current = fromHash - 1;
+  render();
+})();
+</script>
+</body>
 </html>
