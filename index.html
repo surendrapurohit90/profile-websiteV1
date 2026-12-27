@@ -200,7 +200,7 @@
   .resume-btn:hover { background: #4338ca; text-decoration: none; }
 
   /* ------------------------------------------------------------ print:
-     each page on its own A4 sheet, so "Save as PDF" gives a 6-page PDF. */
+     each page on its own A4 sheet, so "Save as PDF" gives a 5-page PDF. */
   @media print {
     @page { size: A4 portrait; margin: 0; }
     html, body { height: auto; overflow: visible; background: #fff; display: block; }
@@ -221,7 +221,7 @@
   <div class="book" id="book">
 
     <!-- =========================================================== 1 -->
-    <section class="leaf" aria-label="Page 1 of 6: Introduction">
+    <section class="leaf" aria-label="Page 1 of 5: Introduction">
       <div class="face front cover"><div class="page">
         <div class="eyebrow">Portfolio · 2026</div>
         <h1>Surendra Kumar Purohit</h1>
@@ -249,7 +249,7 @@
           <span>+91 97669 46265</span>
           <span>Hyderabad, India</span>
         </div>
-        <div class="folio"><span>Introduction</span><span>1 / 6</span></div>
+        <div class="folio"><span>Introduction</span><span>1 / 5</span></div>
       </div></div>
       <div class="face back"><div class="back-art">
         <div class="q">The best way to understand AI products is to build one, then put it in front of real users.</div>
@@ -258,7 +258,7 @@
     </section>
 
     <!-- =========================================================== 2 -->
-    <section class="leaf" aria-label="Page 2 of 6: The agentic AI platform">
+    <section class="leaf" aria-label="Page 2 of 5: The agentic AI platform">
       <div class="face front"><div class="page">
         <div class="eyebrow">Built end to end · Live</div>
         <h2>Agentic AI Platform: no-code AI agents for businesses</h2>
@@ -290,57 +290,16 @@
           <a class="btn ghost" href="https://agentic-saas-frontend.onrender.com/signup" target="_blank" rel="noopener">Create an account</a>
         </div>
         <p class="note">React · FastAPI · PostgreSQL + pgvector · OpenAI · Docker · Render · Neon. Free hosting: the first load can take about a minute. New accounts are approved by me.</p>
-        <div class="folio"><span>Agentic AI platform</span><span>2 / 6</span></div>
+        <div class="folio"><span>Agentic AI platform</span><span>2 / 5</span></div>
       </div></div>
       <div class="face back"><div class="back-art">
         <div class="q">In regulated finance, "the AI said so" is never enough. Every answer needs a source, a limit and a human in control.</div>
-        <div class="by">Next: a neural network I built from scratch</div>
-      </div></div>
-    </section>
-
-    <!-- =========================================================== 3 -->
-    <section class="leaf" aria-label="Page 3 of 6: Deep hedging with a neural network">
-      <div class="face front"><div class="page">
-        <div class="eyebrow">Built from scratch · Machine learning</div>
-        <h2>Deep hedging: a neural network that hedges NIFTY options</h2>
-        <p class="lead" style="font-size:2.6cqw">An LSTM learns how much NIFTY to hold each day to hedge a sold option. It is trained to cut the worst 5% of losses, with trading costs in the loss, and is never shown the textbook answer.</p>
-
-        <div class="proof">
-          <span class="chip teal">11–13% lower tail loss in simulation</span>
-          <span class="chip teal">10% on 5 years of real NIFTY</span>
-          <span class="chip teal">39 automated tests</span>
-          <span class="chip">PyTorch, from scratch: me</span>
-        </div>
-
-        <div class="grid2">
-          <div class="feature"><h3>Markets calibrated to NIFTY</h3><p>Black-Scholes, Heston volatility and Merton jumps, fitted to NIFTY and India VIX.</p></div>
-          <div class="feature"><h3>A fair benchmark</h3><p>Beats the best classical no-trade-band hedge on 100,000 test paths, at four cost levels.</p></div>
-          <div class="feature"><h3>Tested on real prices</h3><p>1,205 real 30-day NIFTY windows from 2021 to 2026, priced at India VIX.</p></div>
-          <div class="feature"><h3>"Explain this hedge"</h3><p>Streamlit demo: Claude writes up each hedge in plain English from the computed numbers.</p></div>
-        </div>
-
-        <h3>What I learned</h3>
-        <ul class="tight decisions">
-          <li><b>The objective is the product.</b> The gain came from training on tail loss with costs. The LSTM's memory added only about one point over a simpler network.</li>
-          <li><b>Report the uncertainty.</b> On real data the gain is likely, not proven: the worst outcomes come from four market episodes, so I show a 90% interval with the headline.</li>
-          <li><b>Explainable by design.</b> The LLM sees only computed facts and describes what the network did. It never claims to know the network's reasoning.</li>
-        </ul>
-
-        <div class="cta-row">
-          <a class="btn" href="https://github.com/surendrapurohit90/deep-hedging" target="_blank" rel="noopener">View the code</a>
-          <a class="btn ghost" href="https://github.com/surendrapurohit90/deep-hedging/blob/main/docs/writeup.md" target="_blank" rel="noopener">Read the write-up</a>
-        </div>
-        <p class="note">Python · PyTorch · NumPy · SciPy · Streamlit · Claude API. Based on Buehler et al., <i>Deep Hedging</i> (2019).</p>
-        <div class="folio"><span>Deep hedging</span><span>3 / 6</span></div>
-      </div></div>
-      <div class="face back"><div class="back-art">
-        <div class="q">A model is only as good as the question it is trained to answer. Ask it about the bad days, and it learns to protect against them.</div>
         <div class="by">Next: AI products at Intellect</div>
       </div></div>
     </section>
 
-    <!-- =========================================================== 4 -->
-    <section class="leaf" aria-label="Page 4 of 6: AI products at Intellect">
+    <!-- =========================================================== 3 -->
+    <section class="leaf" aria-label="Page 3 of 5: AI products at Intellect">
       <div class="face front"><div class="page">
         <div class="eyebrow">Intellect Design Arena · 2024 – present</div>
         <h2>AI products for enterprise treasury</h2>
@@ -383,7 +342,7 @@
             </div>
           </div>
         </div>
-        <div class="folio"><span>AI products at Intellect</span><span>4 / 6</span></div>
+        <div class="folio"><span>AI products at Intellect</span><span>3 / 5</span></div>
       </div></div>
       <div class="face back"><div class="back-art">
         <div class="q">Domain depth is the moat. AI is only as useful as the questions you know to ask of it.</div>
@@ -391,8 +350,8 @@
       </div></div>
     </section>
 
-    <!-- =========================================================== 5 -->
-    <section class="leaf" aria-label="Page 5 of 6: Leadership and experience">
+    <!-- =========================================================== 4 -->
+    <section class="leaf" aria-label="Page 4 of 5: Leadership and experience">
       <div class="face front"><div class="page">
         <div class="eyebrow">Solution consulting · Presales · Delivery</div>
         <h2>From the first client workshop to go-live</h2>
@@ -428,7 +387,7 @@
             <ul class="tight"><li>Post-trade processing, OTC settlements and Dodd-Frank reporting.</li></ul>
           </div>
         </div>
-        <div class="folio"><span>Solution consulting &amp; presales</span><span>5 / 6</span></div>
+        <div class="folio"><span>Solution consulting &amp; presales</span><span>4 / 5</span></div>
       </div></div>
       <div class="face back"><div class="back-art">
         <div class="q">Ship small, measure honestly, and let real users decide what comes next.</div>
@@ -436,8 +395,8 @@
       </div></div>
     </section>
 
-    <!-- =========================================================== 6 -->
-    <section class="leaf" aria-label="Page 6 of 6: How I build AI products">
+    <!-- =========================================================== 5 -->
+    <section class="leaf" aria-label="Page 5 of 5: How I build AI products">
       <div class="face front"><div class="page">
         <div class="eyebrow">How I work</div>
         <h2>How I build AI products</h2>
@@ -452,7 +411,7 @@
         <div class="skills">
           <b>Product</b><span>Vision, strategy &amp; roadmap · Discovery · Prioritisation · OKRs &amp; metrics · Go-to-market · Agile/Scrum · Jira</span>
           <b>Solutions</b><span>Solution consulting · Presales demos · RFP responses · Gap analysis · Solution design · C-suite workshops · On-site implementation</span>
-          <b>AI</b><span>Generative &amp; agentic AI · LLMs · Deep learning (PyTorch, LSTM) · RAG · Multi-agent · MCP · LangGraph · Prompt engineering · AI governance &amp; guardrails · Responsible AI · Vertex AI · Azure AI Foundry</span>
+          <b>AI</b><span>Generative &amp; agentic AI · LLMs · RAG · Multi-agent · MCP · LangGraph · Prompt engineering · AI governance &amp; guardrails · Responsible AI · Vertex AI · Azure AI Foundry</span>
           <b>Domain</b><span>Treasury · Fixed income · Money markets · FX · Rates &amp; structured derivatives · Market risk (PV01, VaR, Greeks) · Payments (SWIFT, ISO 20022)</span>
           <b>Build</b><span>Python · FastAPI · React · Angular · SQL · PostgreSQL/pgvector · Docker · GCP · AWS · Claude Code</span>
           <b>Education</b><span>MBA (Finance), Ratan Global Business School · Bachelor's degree, Osmania University</span>
@@ -466,7 +425,7 @@
             <a href="https://agentic-saas-frontend.onrender.com" target="_blank" rel="noopener">See the live platform →</a>
           </div>
         </div>
-        <div class="folio"><span>How I work</span><span>6 / 6</span></div>
+        <div class="folio"><span>How I work</span><span>5 / 5</span></div>
       </div></div>
       <div class="face back"><div class="back-art">
         <div class="q">Thank you for reading.</div>
@@ -482,7 +441,7 @@
   <div class="dots" id="dots"></div>
   <button id="next" aria-label="Next page">→</button>
   <a class="resume-btn" href="Surendra_Kumar_Purohit_AI_Product_Manager.pdf" target="_blank" rel="noopener">Resume (PDF)</a>
-  <button class="print-btn" id="print" title="Print or save as a 6-page PDF">Save as PDF</button>
+  <button class="print-btn" id="print" title="Print or save as a 5-page PDF">Save as PDF</button>
 </div>
 
 <script>
